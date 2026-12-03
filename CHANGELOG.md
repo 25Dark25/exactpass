@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Changed
+
+- Web: after Copy, the note counts down the seconds left. At the end, the clipboard is cleared only if it still holds the copied secret; something copied afterwards is left alone. Chromium-based browsers ask once, on Copy, for permission to read the clipboard; Firefox and Safari do not allow it, so there the page no longer clears the clipboard by itself (the Clear clipboard button still does). If the tab is not in front when the countdown ends, the page clears the clipboard when you come back.
+- Web: Hide stays on until you press Show, also for newly generated secrets.
+
 ## [0.2.0] - 2026-12-03
 
 ### Added

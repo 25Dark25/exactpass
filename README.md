@@ -143,7 +143,7 @@ A symmetric secret is only affected by Grover's algorithm, which reduces a searc
 - The entropy figure describes the **generation process**. It says nothing about a secret you chose yourself.
 - Time estimates depend on rates you supply. They are assumptions, not measurements.
 - Secrets live in immutable JavaScript strings: they cannot be reliably erased from memory, and the operating system may write them to swap.
-- After you copy, the web page tries to clear the clipboard after 30 seconds, even if you copied something else in the meantime. Browsers can block that: Firefox and Safari only allow clipboard writes right after a click, and Chromium can refuse them when the page is not focused. The page then says so, and the **Clear clipboard** button always works. Clipboard history tools (such as Windows Win+V) may keep their own copy.
+- After you copy, the web page counts down 30 seconds and then clears the clipboard only if it still holds the copied secret, so anything you copied afterwards is kept. To check, it must read the clipboard: Chromium-based browsers ask for that permission once, when you copy, and if the tab is not in front at the end, the page waits until you come back to it. Firefox and Safari do not let a page read the clipboard by itself, so there it is never cleared automatically. The page says what happened, and the **Clear clipboard** button always clears it. Clipboard history tools (such as Windows Win+V) may keep their own copy.
 - This is not a password manager. It stores nothing.
 - There has been no independent security audit.
 
