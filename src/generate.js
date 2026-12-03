@@ -196,7 +196,10 @@ export function generatePassphrase({ words, minBits, separator = "-", capitalize
   if (!Array.isArray(wordlist) || wordlist.length < 2) throw new E("err.wordlist");
   wordlist.forEach((w, i) => checkWord(w, i + 1)); // API callers do not necessarily go through parseWordlist
   if (new Set(wordlist).size !== wordlist.length) throw new E("err.wordlist");
-  const forms = wordlist.map((w) => (capitalize ? w.charAt(0).toUpperCase() + w.slice(1) : w)); // deterministic: adds no entropy
+  // Deterministic, so it adds no entropy. The first code point, not the first UTF-16 unit: charAt(0) would split a
+  // letter outside the BMP (Deseret, Osage, Adlam...) and leave it lowercase.
+  const upperFirst = (w) => { const first = String.fromCodePoint(w.codePointAt(0)); return first.toUpperCase() + w.slice(first.length); };
+  const forms = wordlist.map((w) => (capitalize ? upperFirst(w) : w));
   // Upper-casing can leave a non-NFC sequence (U+0390 -> U+0399 U+0308 U+0301) that looks like another word of the list.
   const notNfc = forms.findIndex((f) => f.normalize("NFC") !== f);
   if (notNfc >= 0) throw new E("err.capitalize_nfc", { line: notNfc + 1 });
