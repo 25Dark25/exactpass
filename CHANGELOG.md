@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-03
+
 ### Added
 
 - npm package: `npx exactpass` or `npm install -g exactpass`. It contains the command-line tool, its core and the EFF word list; the web page and the tests stay in the repository.
@@ -87,7 +89,8 @@ Initial public release.
 
 Versions 0.1.0 and 0.1.1 were pre-release tests in a repository that has since been replaced. They are not supported.
 
-[Unreleased]: https://github.com/25Dark25/exactpass/compare/v0.1.6...HEAD
+[Unreleased]: https://github.com/25Dark25/exactpass/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/25Dark25/exactpass/compare/v0.1.6...v0.2.0
 [0.1.6]: https://github.com/25Dark25/exactpass/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/25Dark25/exactpass/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/25Dark25/exactpass/compare/v0.1.3...v0.1.4
