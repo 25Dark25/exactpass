@@ -1,8 +1,3 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.png">
-  <img src="docs/logo.png" width="64" height="64" alt="exactpass logo">
-</picture>
-
 # exactpass
 
 [Español](README.es.md)
