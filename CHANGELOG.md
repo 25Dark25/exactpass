@@ -8,8 +8,16 @@ All notable changes to this project are documented in this file. The format is b
 
 - Web: a description and a link preview (title, description and image) for search engines and for sites where the page's link is shared. The preview image is published on GitHub Pages as `docs/og.png`.
 
+### Removed
+
+- CI: macOS is no longer in the test matrix; the tests run on Linux and Windows with Node 22 and 24. GitHub's macOS runners often went unassigned for 15 minutes and then cancelled, failing the run without testing anything.
+
 ### Fixed
 
+- Web: after loading another word list, switching the language showed the new list's SHA-256 next to a passphrase generated from the previous list.
+- Web: the default word list, if it finished loading after a list picked with the file picker, replaced the picked list.
+- Web: after a word list failed to load, Generate said to put `eff_large_wordlist.txt` in `wordlists/`, which is not possible on the published page. It now says that no list is loaded.
+- Web: when reading a file picked with the file picker failed, the previous word list stayed in use.
 - Time estimates: a value that rounds up to the next unit is shown in that unit, for example "1.0 minutes" instead of "60.0 seconds", and "~1.0e+6 years" instead of "1000000.0 years".
 
 ## [0.1.6] - 2026-10-14
