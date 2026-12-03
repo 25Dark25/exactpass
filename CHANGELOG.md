@@ -8,6 +8,10 @@ All notable changes to this project are documented in this file. The format is b
 
 - Web: a description and a link preview (title, description and image) for search engines and for sites where the page's link is shared. The preview image is published on GitHub Pages as `docs/og.png`.
 
+### Changed
+
+- Web: new design. A single switch for the secret type, one row per option, the exact entropy as a large figure above the ruler with the minimum labelled on it, and the same look in light and dark mode. The file button uses the page language instead of the browser language, and the name of a loaded word list is shown. In Windows high contrast mode, the ruler, the selected type and the dropdown arrows stay visible, and form controls have borders with at least 3:1 contrast. Screen readers no longer read the secret aloud when it is generated or hidden. The generator itself is unchanged.
+
 ### Removed
 
 - CI: macOS is no longer in the test matrix; the tests run on Linux and Windows with Node 22 and 24. GitHub's macOS runners often went unassigned for 15 minutes and then cancelled, failing the run without testing anything.
