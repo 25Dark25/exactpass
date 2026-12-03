@@ -9,7 +9,6 @@ let mode = "password", wordlist = null, listHash = "", listToken = 0, secret = "
 let view = null;      // what the result area shows: { r, minBits, listHash } or { error }
 let wlMsg = { key: "ui.wl.searching", params: {} };
 let noteMsg = null;   // the message under the secret: { key, params }
-let clip = null;      // a copy waiting to be cleared: { value, end, timer }
 const T = (key, params) => t(lang, key, params);
 const msg = (e) => (e instanceof ExactpassError ? T(e.code, e.params) : e.message);
 
@@ -79,7 +78,7 @@ function refreshView() {
   }
 }
 
-function clearResult() { view = null; secret = ""; $("value").textContent = ""; $("result").hidden = true; $("error").hidden = true; if (!clip) setNote(null); }
+function clearResult() { view = null; secret = ""; $("value").textContent = ""; $("result").hidden = true; $("error").hidden = true; setNote(null); }
 
 function applyLang() {
   document.documentElement.lang = lang;
@@ -90,7 +89,7 @@ function applyLang() {
   $("lang").lang = lang === "en" ? "es" : "en";
   $("lang").setAttribute("aria-label", T("ui.lang_switch"));
   $("wlstatus").textContent = T(wlMsg.key, wlMsg.params);
-  if (noteMsg) setNote(noteMsg.key, noteMsg.params, false);
+  if (noteMsg) setNote(noteMsg.key, noteMsg.params);
   showSecret(); refreshView();
 }
 
@@ -153,56 +152,14 @@ $("toggle").addEventListener("click", () => { masked = !masked; showSecret(); })
 $("lang").addEventListener("click", () => { lang = lang === "en" ? "es" : "en"; applyLang(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("input:not([type=file]):not([type=checkbox])")) generate(); });
 
-// The visible note can count down every second; the screen-reader copy (#srnote) only changes when something happens.
-function setNote(key, params = {}, announce = true) {
+function setNote(key, params = {}) {
   noteMsg = key ? { key, params } : null;
-  const text = key ? T(key, params) : "";
-  $("note").textContent = text;
-  if (announce) $("srnote").textContent = text;
+  $("note").textContent = key ? T(key, params) : "";
 }
 
-const CLEAR_AFTER = 30; // seconds
-const stopClip = () => { if (clip) clearInterval(clip.timer); clip = null; window.removeEventListener("focus", finishClip); };
-const secondsLeft = () => Math.max(0, Math.ceil((clip.end - Date.now()) / 1000)); // timers slow down in background tabs: use the clock
-
-// The clipboard is cleared only if it still holds the copied secret, so whatever was copied afterwards is never lost.
-// Reading it needs a permission: Chromium asks once (here, on Copy, while the user is on the page); Firefox and Safari
-// do not let a page read it by itself, so there the page never clears it and the Clear clipboard button does.
-async function canReadClipboard() {
-  try {
-    if ((await navigator.permissions.query({ name: "clipboard-read" })).state === "denied") return false;
-    await navigator.clipboard.readText();
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function tick() {
-  if (secondsLeft() > 0) return setNote("ui.copied", { s: secondsLeft() }, false);
-  clearInterval(clip.timer);
-  // Chromium refuses clipboard access while the tab is not in front: wait until the user comes back.
-  if (document.hasFocus()) finishClip(); else { setNote("ui.clip_on_return"); window.addEventListener("focus", finishClip, { once: true }); }
-}
-
-async function finishClip() {
-  const { value } = clip;
-  stopClip();
-  let current;
-  try { current = await navigator.clipboard.readText(); } catch { return setNote("ui.clip_unchecked"); }
-  if (current !== value) { $("clearclip").hidden = true; return setNote("ui.clip_kept"); }
-  try {
-    await navigator.clipboard.writeText("");
-    $("clearclip").hidden = true;
-    setNote("ui.clip_cleared");
-  } catch {
-    setNote("ui.clip_failed");
-  }
-}
-
-// The button is an explicit request: it clears the clipboard whatever it holds.
+// The page never touches the clipboard by itself: it could erase something copied afterwards, and checking what the
+// clipboard holds would need a permission to read it. Clearing it is the user's choice, with the button.
 async function clearClipboard() {
-  stopClip();
   try {
     await navigator.clipboard.writeText("");
     $("clearclip").hidden = true;
@@ -213,19 +170,13 @@ async function clearClipboard() {
 }
 
 $("copy").addEventListener("click", async () => {
-  const value = secret;
-  stopClip();
   try {
-    await navigator.clipboard.writeText(value);
+    await navigator.clipboard.writeText(secret);
+    $("clearclip").hidden = false;
+    setNote("ui.copied");
   } catch {
-    return setNote("ui.copy_blocked");
+    setNote("ui.copy_blocked");
   }
-  $("clearclip").hidden = false;
-  setNote("ui.copied", { s: CLEAR_AFTER }); // shown while the browser asks for the permission
-  if (!(await canReadClipboard())) return setNote("ui.copied_nocheck");
-  stopClip(); // a second click while the permission prompt was open
-  clip = { value, end: Date.now() + CLEAR_AFTER * 1000 };
-  clip.timer = setInterval(tick, 250);
 });
 $("clearclip").addEventListener("click", clearClipboard);
 
