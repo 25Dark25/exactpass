@@ -40,11 +40,11 @@ jobs:
       - run: npm test
         env:
           FORCE_COLOR: "1"
-      - name: Assemble the site (the files serve.js serves, plus licenses and a manifest)
+      - name: Assemble the site (the files serve.js serves, plus licenses, the link preview image and a manifest)
         env:
           TAG: ${{ inputs.tag }}
         run: |
-          files="index.html web/app.js web/style.css src/rng.js src/entropy.js src/generate.js src/i18n.js wordlists/eff_large_wordlist.txt wordlists/README.md LICENSE"
+          files="index.html web/app.js web/style.css src/rng.js src/entropy.js src/generate.js src/i18n.js wordlists/eff_large_wordlist.txt wordlists/README.md LICENSE docs/og.png"
           mkdir _site
           for f in $files; do install -D -m 644 "$f" "_site/$f"; done
           {
