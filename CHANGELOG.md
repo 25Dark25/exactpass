@@ -8,6 +8,13 @@ All notable changes to this project are documented in this file. The format is b
 
 - Web: a description and a link preview (title, description and image) for search engines and for sites where the page's link is shared. The preview image is published on GitHub Pages as `docs/og.png`.
 
+### Fixed
+
+- Web: after loading another word list, switching the language showed the new list's SHA-256 next to a passphrase generated from the previous list.
+- Web: the default word list, if it finished loading after a list picked with the file picker, replaced the picked list.
+- Web: after a word list failed to load, Generate said to put `eff_large_wordlist.txt` in `wordlists/`, which is not possible on the published page. It now says that no list is loaded.
+- Web: when reading a file picked with the file picker failed, the previous word list stayed in use.
+
 ## [0.1.6] - 2026-10-14
 
 - Web page published on GitHub Pages (<https://25dark25.github.io/exactpass/>), the same page as `npm start`. A manual workflow publishes a release tag after running the tests on it, and writes a `release.txt` with the tag, the commit and the SHA-256 of every published file.

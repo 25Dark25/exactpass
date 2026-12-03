@@ -5,8 +5,8 @@ import { ExactpassError, t } from "../src/i18n.js";
 const $ = (id) => document.getElementById(id);
 const SCALE = 288; // full scale of the ruler (bits)
 let lang = new URLSearchParams(location.search).get("lang") === "es" ? "es" : "en";
-let mode = "password", wordlist = null, listHash = "", secret = "", masked = false, clipTimer;
-let view = null;      // what the result area shows: { r, minBits } or { error }
+let mode = "password", wordlist = null, listHash = "", listToken = 0, secret = "", masked = false, clipTimer;
+let view = null;      // what the result area shows: { r, minBits, listHash } or { error }
 let wlMsg = { key: "ui.wl.searching", params: {} };
 const T = (key, params) => t(lang, key, params);
 const msg = (e) => (e instanceof ExactpassError ? T(e.code, e.params) : e.message);
@@ -41,14 +41,14 @@ function showSecret() {
   $("toggle").textContent = T(masked ? "ui.show" : "ui.hide");
 }
 
-function render(r, minBits) {
+function render(r, minBits, hash) {
   secret = r.value; showSecret();
   const est = estimate(r.bits, { rate: pos("rate", "ui.err.rate"), qrate: pos("qrate", "ui.err.qrate"), lang });
   $("fill").style.width = `${Math.min(r.bits / SCALE, 1) * 100}%`;
   $("minmark").style.left = `${Math.min(minBits / SCALE, 1) * 100}%`;
   $("ruler").setAttribute("aria-label", T("ui.ruler", { bits: r.bits.toFixed(1), min: minBits }));
   const detail = r.kind === "password" ? T("ui.d.password", { len: r.length, size: r.alphabetSize })
-    : r.kind === "passphrase" ? T("ui.d.passphrase", { words: r.words, size: r.listSize, hash: listHash.slice(0, 16) })
+    : r.kind === "passphrase" ? T("ui.d.passphrase", { words: r.words, size: r.listSize, hash: hash.slice(0, 16) })
     : T("ui.d.key", { bytes: r.bytes });
   const rows = [
     [T("ui.s.entropy"), `${r.bits.toFixed(2)} bits`],
@@ -73,7 +73,7 @@ function refreshView() {
     $("result").hidden = true; secret = ""; $("value").textContent = "";
     $("error").textContent = msg(view.error); $("error").hidden = false;
   } else {
-    try { render(view.r, view.minBits); } catch (e) { view = { error: e }; refreshView(); }
+    try { render(view.r, view.minBits, view.listHash); } catch (e) { view = { error: e }; refreshView(); }
   }
 }
 
@@ -117,25 +117,34 @@ function generate() {
       r = generateKey({ bytes: int("bytes", "ui.err.bytes"), format: $("fmt").value, minBits });
     }
     masked = false;
-    view = { r, minBits };
+    view = { r, minBits, listHash }; // the hash of the list this result came from, even if another list is loaded later
   } catch (e) {
     view = { error: e };
   }
   refreshView();
 }
 
-async function useList(buf) {
-  wordlist = null;
-  const list = parseWordlist(decodeWordlist(new Uint8Array(buf))); // throws on bad encodings, duplicates and malformed entries
-  if (list.length < 2) throw new ExactpassError("err.wordlist");
-  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", buf));
-  listHash = Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join("");
-  wordlist = list;
-  wlMsg = { key: "ui.wl.loaded", params: { n: list.length, bits: Math.log2(list.length).toFixed(2), hash: listHash.slice(0, 16) } };
-  $("wlstatus").textContent = T(wlMsg.key, wlMsg.params);
-}
+function showWl(key, params = {}) { wlMsg = { key, params }; $("wlstatus").textContent = T(key, params); }
 
-const wlError = (e) => { wlMsg = e instanceof ExactpassError ? { key: e.code, params: e.params } : { key: "ui.raw", params: { m: e.message } }; $("wlstatus").textContent = T(wlMsg.key, wlMsg.params); };
+// Each load gets a token: a slower earlier load (the default list) cannot replace a list the user picked after it.
+// A load that fails leaves no list, so nothing is generated from a list the user meant to replace.
+async function loadList(getBuffer) {
+  const token = ++listToken;
+  wordlist = null;
+  try {
+    const buf = await getBuffer();
+    const list = parseWordlist(decodeWordlist(new Uint8Array(buf))); // throws on bad encodings, duplicates and malformed entries
+    if (list.length < 2) throw new ExactpassError("err.wordlist");
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", buf));
+    if (token !== listToken) return;
+    listHash = Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join("");
+    wordlist = list;
+    showWl("ui.wl.loaded", { n: list.length, bits: Math.log2(list.length).toFixed(2), hash: listHash.slice(0, 16) });
+  } catch (e) {
+    if (token !== listToken) return;
+    if (e instanceof ExactpassError) showWl(e.code, e.params); else showWl("ui.raw", { m: e.message });
+  }
+}
 
 for (const b of document.querySelectorAll("[data-mode]")) b.addEventListener("click", () => setMode(b.dataset.mode));
 $("gen").addEventListener("click", generate);
@@ -170,14 +179,11 @@ $("copy").addEventListener("click", async () => {
 });
 $("clearclip").addEventListener("click", clearClipboard);
 
-$("wl").addEventListener("change", async (e) => {
+$("wl").addEventListener("change", (e) => {
   const f = e.target.files[0];
-  if (!f) return;
-  try { await useList(await f.arrayBuffer()); } catch (err) { wlError(err); }
+  if (f) loadList(() => f.arrayBuffer());
 });
 
 applyLang();
-fetch("wordlists/eff_large_wordlist.txt")
-  .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("missing"))))
-  .then(useList)
-  .catch((err) => { if (err.message === "missing") { wlMsg = { key: "ui.wl.missing", params: {} }; $("wlstatus").textContent = T(wlMsg.key); } else wlError(err); });
+loadList(() => fetch("wordlists/eff_large_wordlist.txt")
+  .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new ExactpassError("ui.wl.missing")))));
