@@ -44,6 +44,7 @@ function showSecret() {
 function render(r, minBits, hash) {
   secret = r.value; showSecret();
   const est = estimate(r.bits, { rate: pos("rate", "ui.err.rate"), qrate: pos("qrate", "ui.err.qrate"), lang });
+  $("bits").textContent = r.bits.toFixed(2);
   $("fill").style.width = `${Math.min(r.bits / SCALE, 1) * 100}%`;
   $("minmark").style.left = `${Math.min(minBits / SCALE, 1) * 100}%`;
   $("ruler").setAttribute("aria-label", T("ui.ruler", { bits: r.bits.toFixed(1), min: minBits }));
@@ -51,7 +52,6 @@ function render(r, minBits, hash) {
     : r.kind === "passphrase" ? T("ui.d.passphrase", { words: r.words, size: r.listSize, hash: hash.slice(0, 16) })
     : T("ui.d.key", { bytes: r.bytes });
   const rows = [
-    [T("ui.s.entropy"), `${r.bits.toFixed(2)} bits`],
     [T("ui.s.composition"), detail],
     [T("ui.s.reference"), est.reference],
     [T("ui.s.classical"), T("ui.classical", { log: est.classicalLog2Guesses.toFixed(1), time: est.classicalTime, rate: est.classicalRate.toExponential(0) })],
@@ -128,7 +128,7 @@ function showWl(key, params = {}) { wlMsg = { key, params }; $("wlstatus").textC
 
 // Each load gets a token: a slower earlier load (the default list) cannot replace a list the user picked after it.
 // A load that fails leaves no list, so nothing is generated from a list the user meant to replace.
-async function loadList(getBuffer) {
+async function loadList(getBuffer, name) {
   const token = ++listToken;
   wordlist = null;
   try {
@@ -139,7 +139,7 @@ async function loadList(getBuffer) {
     if (token !== listToken) return;
     listHash = Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join("");
     wordlist = list;
-    showWl("ui.wl.loaded", { n: list.length, bits: Math.log2(list.length).toFixed(2), hash: listHash.slice(0, 16) });
+    showWl(name ? "ui.wl.loaded_file" : "ui.wl.loaded", { name, n: list.length, bits: Math.log2(list.length).toFixed(2), hash: listHash.slice(0, 16) });
   } catch (e) {
     if (token !== listToken) return;
     if (e instanceof ExactpassError) showWl(e.code, e.params); else showWl("ui.raw", { m: e.message });
@@ -181,7 +181,7 @@ $("clearclip").addEventListener("click", clearClipboard);
 
 $("wl").addEventListener("change", (e) => {
   const f = e.target.files[0];
-  if (f) loadList(() => f.arrayBuffer());
+  if (f) loadList(() => f.arrayBuffer(), f.name);
 });
 
 applyLang();

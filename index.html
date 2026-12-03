@@ -16,86 +16,119 @@
 <meta property="og:image:height" content="398">
 <meta property="og:image:alt" content="The exactpass page with its password options">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f10" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23111213'/%3E%3Crect%20x='7'%20y='9'%20width='18'%20height='3'%20rx='1.5'%20fill='%23fff'/%3E%3Crect%20x='7'%20y='15'%20width='13'%20height='3'%20rx='1.5'%20fill='%23fff'/%3E%3Crect%20x='7'%20y='21'%20width='8'%20height='3'%20rx='1.5'%20fill='%233fd39a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="web/style.css">
 </head>
 <body>
 <main>
   <header class="top">
     <h1>exactpass</h1>
-    <button type="button" id="lang" class="lang" lang="es" aria-label="Cambiar a español">ES</button>
+    <button type="button" id="lang" class="lang" lang="es" aria-label="ES, cambiar a español">ES</button>
   </header>
   <p class="lead" data-i18n="ui.lead">Generate secrets whose entropy is calculated, not estimated. If the configuration does not reach the minimum you set, nothing is generated. Everything runs in this browser.</p>
 
-  <div class="tabs" role="group" aria-label="Secret type" data-i18n-label="ui.group">
+  <div class="seg" role="group" aria-label="Secret type" data-i18n-label="ui.group">
     <button type="button" data-mode="password" aria-pressed="true" data-i18n="ui.tab.password">Password</button>
     <button type="button" data-mode="passphrase" aria-pressed="false" data-i18n="ui.tab.passphrase">Passphrase</button>
     <button type="button" data-mode="key" aria-pressed="false" data-i18n="ui.tab.key">Binary key</button>
   </div>
 
   <section id="panel-password" class="panel">
-    <label><span data-i18n="ui.length">Length</span> <input id="length" type="number" min="1" max="512" placeholder="automatic" data-i18n-ph="ui.auto"></label>
-    <fieldset>
+    <div class="row">
+      <label for="length" data-i18n="ui.length">Length</label>
+      <input id="length" type="number" min="1" max="512" inputmode="numeric" placeholder="automatic" data-i18n-ph="ui.auto">
+    </div>
+    <fieldset class="row stack">
       <legend data-i18n="ui.chars">Characters</legend>
-      <label class="chk"><input id="lower" type="checkbox" checked> <span data-i18n="ui.lower">lowercase</span></label>
-      <label class="chk"><input id="upper" type="checkbox" checked> <span data-i18n="ui.upper">uppercase</span></label>
-      <label class="chk"><input id="digits" type="checkbox" checked> <span data-i18n="ui.digits">digits</span></label>
-      <label class="chk"><input id="symbols" type="checkbox" checked> <span data-i18n="ui.symbols">symbols</span></label>
+      <div class="chips">
+        <label class="chip"><input id="lower" type="checkbox" checked> <span data-i18n="ui.lower">lowercase</span></label>
+        <label class="chip"><input id="upper" type="checkbox" checked> <span data-i18n="ui.upper">uppercase</span></label>
+        <label class="chip"><input id="digits" type="checkbox" checked> <span data-i18n="ui.digits">digits</span></label>
+        <label class="chip"><input id="symbols" type="checkbox" checked> <span data-i18n="ui.symbols">symbols</span></label>
+      </div>
     </fieldset>
-    <label class="chk"><input id="lookalikes" type="checkbox"> <span data-i18n="ui.lookalikes">Exclude lookalike characters (0 O 1 l I |)</span></label>
-    <label class="chk"><input id="each" type="checkbox" checked> <span data-i18n="ui.each">Require at least one of each type</span></label>
+    <label class="row check"><input id="lookalikes" type="checkbox"> <span><span data-i18n="ui.lookalikes">Exclude lookalike characters</span> <code class="glyphs">0 O 1 l I |</code></span></label>
+    <label class="row check"><input id="each" type="checkbox" checked> <span data-i18n="ui.each">Require at least one of each type</span></label>
   </section>
 
   <section id="panel-passphrase" class="panel" hidden>
-    <label><span data-i18n="ui.words">Words</span> <input id="words" type="number" min="1" max="64" placeholder="automatic" data-i18n-ph="ui.auto_m"></label>
-    <label><span data-i18n="ui.sep">Separator</span> <input id="sep" value="-" maxlength="3" size="4"></label>
-    <label class="chk"><input id="cap" type="checkbox"> <span data-i18n="ui.cap">Capitalize the first letter (adds no entropy)</span></label>
-    <p id="wlstatus" class="hint">Looking for wordlists/eff_large_wordlist.txt…</p>
-    <label><span data-i18n="ui.wl.load">Load another list (.txt)</span> <input id="wl" type="file" accept=".txt,text/plain"></label>
+    <div class="row">
+      <label for="words" data-i18n="ui.words">Words</label>
+      <input id="words" type="number" min="1" max="64" inputmode="numeric" placeholder="automatic" data-i18n-ph="ui.auto_m">
+    </div>
+    <div class="row">
+      <label for="sep" data-i18n="ui.sep">Separator</label>
+      <input id="sep" class="mono" value="-" maxlength="3" spellcheck="false" autocomplete="off">
+    </div>
+    <label class="row check"><input id="cap" type="checkbox"> <span data-i18n="ui.cap">Capitalize the first letter (adds no entropy)</span></label>
+    <div class="row stack">
+      <p id="wlstatus" class="hint" role="status">Looking for wordlists/eff_large_wordlist.txt…</p>
+      <label class="btn file"><input id="wl" type="file" accept=".txt,text/plain"><span data-i18n="ui.wl.load">Load another list (.txt)</span></label>
+    </div>
   </section>
 
   <section id="panel-key" class="panel" hidden>
-    <label><span data-i18n="ui.bytes">Bytes</span> <input id="bytes" type="number" min="1" max="1024" value="32"></label>
-    <label><span data-i18n="ui.format">Format</span>
+    <div class="row">
+      <label for="bytes" data-i18n="ui.bytes">Bytes</label>
+      <input id="bytes" type="number" min="1" max="1024" inputmode="numeric" value="32">
+    </div>
+    <div class="row">
+      <label for="fmt" data-i18n="ui.format">Format</label>
       <select id="fmt"><option value="hex">hex</option><option value="base64url">base64url</option><option value="base64">base64</option></select>
-    </label>
+    </div>
   </section>
 
   <div class="bar">
-    <label><span data-i18n="ui.minbits">Minimum entropy</span>
-      <select id="minbits">
-        <option value="80">80 bits</option><option value="112">112 bits</option>
-        <option value="128" selected>128 bits</option><option value="192">192 bits</option><option value="256">256 bits</option>
-      </select>
-    </label>
-    <button type="button" id="gen" class="primary" data-i18n="ui.generate">Generate</button>
+    <label for="minbits" data-i18n="ui.minbits">Minimum entropy</label>
+    <select id="minbits">
+      <option value="80">80 bits</option><option value="112">112 bits</option>
+      <option value="128" selected>128 bits</option><option value="192">192 bits</option><option value="256">256 bits</option>
+    </select>
+    <button type="button" id="gen" class="btn primary" data-i18n="ui.generate">Generate</button>
   </div>
 
   <p id="error" class="error" role="alert" hidden></p>
 
-  <section id="result" hidden>
-    <output id="value" class="secret"></output>
-    <div class="actions">
-      <button type="button" id="copy" data-i18n="ui.copy">Copy</button>
-      <button type="button" id="toggle">Hide</button>
-      <button type="button" id="clearclip" data-i18n="ui.clear_clip" hidden>Clear clipboard</button>
-      <span id="note" class="hint" role="status"></span>
+  <section id="result" class="result" hidden>
+    <div class="out">
+      <output id="value" class="secret" aria-live="off"></output>
+      <div class="actions">
+        <button type="button" id="copy" class="btn" data-i18n="ui.copy">Copy</button>
+        <button type="button" id="toggle" class="btn">Hide</button>
+        <button type="button" id="clearclip" class="btn" data-i18n="ui.clear_clip" hidden>Clear clipboard</button>
+        <p id="note" class="hint note" role="status"></p>
+      </div>
+    </div>
+
+    <div class="meter">
+      <p class="figure"><span id="bits"></span> <span class="unit">bits</span></p>
+      <p class="caption" data-i18n="ui.s.entropy">Exact entropy</p>
     </div>
     <div class="ruler" id="ruler" role="img" aria-label="">
       <div class="fill" id="fill"></div>
       <span class="tick t128"></span><span class="tick t192"></span><span class="tick t256"></span>
-      <span class="minmark" id="minmark"></span>
+      <span class="minmark" id="minmark"><span class="minlabel" data-i18n="ui.min">min</span></span>
     </div>
     <div class="scale" aria-hidden="true"><span class="l0">0</span><span class="l128">128</span><span class="l192">192</span><span class="l256">256</span></div>
-    <p class="hint" data-i18n="ui.legend">The thin ticks mark 128, 192 and 256 bits (AES-128, 192 and 256 key search). The thick tick is your minimum.</p>
+    <p class="hint" data-i18n="ui.legend">Thin ticks: AES-128, AES-192 and AES-256 key search.</p>
     <dl id="stats"></dl>
   </section>
 
   <details>
     <summary data-i18n="ui.assumptions">Analysis assumptions</summary>
-    <label><span data-i18n="ui.rate">Classical guesses per second</span> <input id="rate" value="1e12"></label>
-    <label><span data-i18n="ui.qrate">Grover iterations per second</span> <input id="qrate" placeholder="no default" data-i18n-ph="ui.qrate_ph"></label>
-    <p class="hint" data-i18n="ui.assumptions_note">The secret is assumed uniform and the attacker knows the method and the alphabet or list. Real speed depends on the KDF and hardware; these two fields are your assumptions, not data.</p>
+    <div class="panel">
+      <div class="row">
+        <label for="rate" data-i18n="ui.rate">Classical guesses per second</label>
+        <input id="rate" class="mono" value="1e12" spellcheck="false" autocomplete="off">
+      </div>
+      <div class="row">
+        <label for="qrate" data-i18n="ui.qrate">Grover iterations per second</label>
+        <input id="qrate" class="mono" placeholder="no default" data-i18n-ph="ui.qrate_ph" spellcheck="false" autocomplete="off">
+      </div>
+      <p class="hint row" data-i18n="ui.assumptions_note">The secret is assumed uniform and the attacker knows the method and the alphabet or list. Real speed depends on the KDF and hardware; these two fields are your assumptions, not data.</p>
+    </div>
   </details>
 
   <p class="hint foot" data-i18n="ui.footer">This page stores and sends nothing. The generated value exists only in this tab's memory and, if you copy it, in the clipboard until something else replaces it.</p>
