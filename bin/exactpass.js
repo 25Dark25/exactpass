@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { generatePassword, generatePassphrase, generateKey, decodeWordlist, parseWordlist } from "../src/generate.js";
 import { estimate } from "../src/entropy.js";
@@ -53,8 +54,8 @@ try {
   if (mode === "password") {
     r = generatePassword({ length: int("length", v.length), minBits, useSymbols: !v["no-symbols"], excludeLookalikes: v["exclude-lookalikes"], requireEach: !v["no-require-each"] });
   } else if (mode === "passphrase") {
-    if (!v.wordlist) throw new E("cli.err.wordlist");
-    const raw = readFileSync(v.wordlist);
+    // Without --wordlist: the EFF list that ships with the tool (also in the npm package).
+    const raw = readFileSync(v.wordlist ?? fileURLToPath(new URL("../wordlists/eff_large_wordlist.txt", import.meta.url)));
     sha = createHash("sha256").update(raw).digest("hex");
     r = generatePassphrase({ words: int("words", v.words), minBits, separator: v.separator, capitalize: v.capitalize, wordlist: parseWordlist(decodeWordlist(raw)) });
   } else if (mode === "key") {

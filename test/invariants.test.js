@@ -124,6 +124,16 @@ test("EFF list (if present in wordlists/): 7776 unique words, valid dice codes, 
   for (const sep of ["-", " "]) assert.equal(isUniquelyDecodable(words.map((w) => w + sep)), true, `separator ${JSON.stringify(sep)}`);
 });
 
+test("CLI passphrase without --wordlist uses the included EFF list", (t) => {
+  if (!existsSync(eff)) return t.skip("wordlists/eff_large_wordlist.txt is not present");
+  const r = spawnSync(process.execPath, [cli, "passphrase", "--json"], { encoding: "utf8", timeout: 10000, env: childEnv(), cwd: fileURLToPath(new URL("../test/", import.meta.url)) });
+  assert.equal(r.status, 0, r.stderr);
+  const out = JSON.parse(r.stdout);
+  assert.equal(out.listSize, 7776);
+  assert.equal(out.words, 10);
+  assert.equal(out.wordlistSha256, "addd35536511597a02fa0a9ff1e5284677b8883b83e986e43f15a3db996b903e");
+});
+
 test("i18n: every English message has a Spanish one with the same placeholders, and vice versa", () => {
   const ph = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
   const en = Object.keys(CATALOGS.en).sort(), es = Object.keys(CATALOGS.es).sort();

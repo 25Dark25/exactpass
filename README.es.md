@@ -27,7 +27,16 @@ Generador local de contraseñas, passphrases y claves binarias. Calcula la entro
 
 ## Inicio rápido
 
-Requiere [Node.js](https://nodejs.org) 22 o superior. No hay nada que instalar.
+Requiere [Node.js](https://nodejs.org) 22 o superior. Sin dependencias.
+
+La herramienta de línea de comandos está en npm:
+
+```bash
+npx exactpass password        # ejecutarla una vez sin instalarla
+npm install -g exactpass      # o instalar el comando exactpass
+```
+
+La página web y las pruebas se ejecutan desde el código fuente:
 
 ```bash
 git clone https://github.com/25Dark25/exactpass.git
@@ -72,13 +81,15 @@ Elige el tipo de secreto, fija la entropía mínima y pulsa Generar. La regla mu
 ### Línea de comandos
 
 ```bash
-node bin/exactpass.js password                       # >= 128 bits, la longitud mínima que lo cumple
-node bin/exactpass.js password --min-bits 256 --no-symbols
-node bin/exactpass.js passphrase --wordlist wordlists/eff_large_wordlist.txt --separator " "
-node bin/exactpass.js key --bytes 32 --format base64url
-node bin/exactpass.js password --json
-node bin/exactpass.js password --lang es             # o define EXACTPASS_LANG=es
+exactpass password                       # >= 128 bits, la longitud mínima que lo cumple
+exactpass password --min-bits 256 --no-symbols
+exactpass passphrase --separator " "     # lista EFF incluida; --wordlist FICHERO para otra
+exactpass key --bytes 32 --format base64url
+exactpass password --json
+exactpass password --lang es             # o define EXACTPASS_LANG=es
 ```
+
+Desde un clon, usa `node bin/exactpass.js` en lugar de `exactpass`.
 
 En PowerShell, para dejar el español por defecto en la sesión: `$env:EXACTPASS_LANG = "es"`. También se aceptan etiquetas completas como `es-ES` o `es_ES.UTF-8`.
 
@@ -91,7 +102,7 @@ El secreto sale por stdout y el informe por stderr, así que puedes encadenar el
 | `--no-symbols` | password | Solo letras y dígitos |
 | `--exclude-lookalikes` | password | Excluir `0 O 1 l I \|` |
 | `--no-require-each` | password | No exigir un carácter de cada tipo |
-| `--wordlist FICHERO` | passphrase | Lista de palabras (obligatoria) |
+| `--wordlist FICHERO` | passphrase | Lista de palabras (por defecto, la lista EFF incluida, `wordlists/eff_large_wordlist.txt`) |
 | `--words N` | passphrase | Número de palabras (defecto: las mínimas que cumplen el umbral) |
 | `--separator S` | passphrase | Separador (defecto `-`; sin saltos de línea ni caracteres de control o invisibles) |
 | `--capitalize` | passphrase | Primera letra de cada palabra en mayúscula (no añade entropía) |

@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
+- npm package: `npx exactpass` or `npm install -g exactpass`. It contains the command-line tool, its core and the EFF word list; the web page and the tests stay in the repository.
+- CLI: `passphrase` without `--wordlist` uses the included EFF list.
 - Web: a description and a link preview (title, description and image) for search engines and for sites where the page's link is shared. The preview image is published on GitHub Pages as `docs/og.png`.
 
 ### Changed
