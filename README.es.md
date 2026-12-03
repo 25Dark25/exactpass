@@ -143,7 +143,7 @@ Un secreto simétrico solo se ve afectado por el algoritmo de Grover, que reduce
 - La cifra de entropía describe el **proceso de generación**. No dice nada de un secreto que hayas elegido tú.
 - Las estimaciones de tiempo dependen de tasas que tú aportas. Son hipótesis, no mediciones.
 - Los secretos viven en cadenas JavaScript inmutables: no se pueden borrar de la memoria de forma fiable y el sistema operativo puede escribirlas en el archivo de paginación.
-- Después de copiar, la web cuenta 30 segundos y entonces vacía el portapapeles solo si aún contiene el secreto copiado, así que lo que hayas copiado después se conserva. Para comprobarlo tiene que leer el portapapeles: los navegadores basados en Chromium piden ese permiso una vez, al copiar, y si al terminar la pestaña no está en primer plano, la página espera a que vuelvas a ella. Firefox y Safari no dejan que una página lea el portapapeles por su cuenta, así que en ellos nunca se vacía automáticamente. La página indica qué ha pasado, y el botón **Vaciar portapapeles** siempre lo vacía. Los historiales del portapapeles (como Win+V en Windows) pueden guardar su propia copia.
+- La web nunca vacía el portapapeles por su cuenta: podría borrar algo que hayas copiado después, y comprobarlo antes exigiría permiso para leer tu portapapeles. Después de copiar, el botón **Vaciar portapapeles** lo vacía. Los historiales del portapapeles (como Win+V en Windows) pueden guardar su propia copia.
 - No es un gestor de contraseñas. No guarda nada.
 - No ha habido auditoría de seguridad independiente.
 
