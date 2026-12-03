@@ -27,7 +27,16 @@ A local generator for passwords, passphrases and binary keys. It calculates the 
 
 ## Quick start
 
-Requires [Node.js](https://nodejs.org) 22 or later. There is nothing to install.
+Requires [Node.js](https://nodejs.org) 22 or later. No dependencies.
+
+The command-line tool is on npm:
+
+```bash
+npx exactpass password        # run it once without installing
+npm install -g exactpass      # or install the exactpass command
+```
+
+The web page and the tests run from the source:
 
 ```bash
 git clone https://github.com/25Dark25/exactpass.git
@@ -72,13 +81,15 @@ Choose the type of secret, set the minimum entropy and press Generate. The ruler
 ### Command line
 
 ```bash
-node bin/exactpass.js password                       # >= 128 bits, shortest length that meets it
-node bin/exactpass.js password --min-bits 256 --no-symbols
-node bin/exactpass.js passphrase --wordlist wordlists/eff_large_wordlist.txt --separator " "
-node bin/exactpass.js key --bytes 32 --format base64url
-node bin/exactpass.js password --json
-node bin/exactpass.js password --lang es             # or set EXACTPASS_LANG=es
+exactpass password                       # >= 128 bits, shortest length that meets it
+exactpass password --min-bits 256 --no-symbols
+exactpass passphrase --separator " "     # EFF list included; --wordlist FILE for another
+exactpass key --bytes 32 --format base64url
+exactpass password --json
+exactpass password --lang es             # or set EXACTPASS_LANG=es
 ```
+
+From a clone, run `node bin/exactpass.js` instead of `exactpass`.
 
 In PowerShell, to make Spanish the default for the session: `$env:EXACTPASS_LANG = "es"`. Full tags such as `es-ES` or `es_ES.UTF-8` are accepted.
 
@@ -91,7 +102,7 @@ The secret goes to stdout and the report to stderr, so you can pipe the secret w
 | `--no-symbols` | password | Letters and digits only |
 | `--exclude-lookalikes` | password | Exclude `0 O 1 l I \|` |
 | `--no-require-each` | password | Do not require one character of each type |
-| `--wordlist FILE` | passphrase | Word list (required) |
+| `--wordlist FILE` | passphrase | Word list (default: the included EFF list, `wordlists/eff_large_wordlist.txt`) |
 | `--words N` | passphrase | Number of words (default: fewest that meet the minimum) |
 | `--separator S` | passphrase | Separator (default `-`; no line breaks, control or invisible characters) |
 | `--capitalize` | passphrase | Capitalize each word (adds no entropy) |

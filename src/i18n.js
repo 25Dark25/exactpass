@@ -47,7 +47,7 @@ const en = {
 
   --min-bits N          Mandatory minimum entropy (default 128). Nothing is generated below it.
   password:   --length N  --no-symbols  --exclude-lookalikes  --no-require-each
-  passphrase: --wordlist FILE (required)  --words N  --separator S  --capitalize
+  passphrase: --wordlist FILE (default: the included EFF list)  --words N  --separator S  --capitalize
   key:        --bytes N (default 32)  --format hex|base64|base64url
   Analysis:   --rate N (classical guesses/s, default 1e12)  --qrate N (Grover iterations/s)
   Output:     --json   (without --json: secret on stdout, report on stderr)
@@ -59,7 +59,6 @@ const en = {
   "cli.grover": "~2^{log} iterations", "cli.grover_t": " → {time}", "cli.grover_hint": " (pass --qrate to estimate time)",
   "cli.assumptions": "Assumptions: uniform secret; the attacker knows the method and the alphabet/list; real speed depends on the KDF and hardware.",
   "cli.err.prefix": "Error:", "cli.err.int": "--{name} must be a positive integer.", "cli.err.num": "--{name} must be a positive number.",
-  "cli.err.wordlist": "passphrase requires --wordlist (see wordlists/README.md).",
   "cli.err.mode": "Unknown mode: {mode}", "cli.err.extra": "Unexpected argument: {arg}",
   "cli.err.option_mode": "--{opt} does not apply to {mode}.", "cli.err.lang": "Unknown language: {lang} (use en or es).",
 
@@ -143,7 +142,7 @@ const es = {
 
   --min-bits N          Entropía mínima OBLIGATORIA (defecto 128). Por debajo no genera nada.
   password:   --length N  --no-symbols  --exclude-lookalikes  --no-require-each
-  passphrase: --wordlist FICHERO (obligatorio)  --words N  --separator S  --capitalize
+  passphrase: --wordlist FICHERO (defecto: la lista EFF incluida)  --words N  --separator S  --capitalize
   key:        --bytes N (defecto 32)  --format hex|base64|base64url
   Análisis:   --rate N (intentos clásicos/s, defecto 1e12)  --qrate N (iteraciones de Grover/s)
   Salida:     --json   (sin --json: secreto en stdout, informe en stderr)
@@ -155,7 +154,6 @@ const es = {
   "cli.grover": "~2^{log} iteraciones", "cli.grover_t": " → {time}", "cli.grover_hint": " (pasa --qrate para estimar el tiempo)",
   "cli.assumptions": "Supuestos: secreto uniforme; el atacante conoce el método y el alfabeto o la lista; la velocidad real depende del KDF y del hardware.",
   "cli.err.prefix": "Error:", "cli.err.int": "--{name} debe ser un entero positivo.", "cli.err.num": "--{name} debe ser un número positivo.",
-  "cli.err.wordlist": "passphrase requiere --wordlist (ver wordlists/README.md).",
   "cli.err.mode": "Modo desconocido: {mode}", "cli.err.extra": "Argumento inesperado: {arg}",
   "cli.err.option_mode": "--{opt} no se aplica a {mode}.", "cli.err.lang": "Idioma desconocido: {lang} (usa en o es).",
 
