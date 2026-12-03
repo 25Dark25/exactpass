@@ -44,7 +44,7 @@ jobs:
         env:
           TAG: ${{ inputs.tag }}
         run: |
-          files="index.html web/app.js web/style.css src/rng.js src/entropy.js src/generate.js src/i18n.js wordlists/eff_large_wordlist.txt wordlists/README.md LICENSE docs/og.png"
+          files="index.html web/app.js web/style.css src/rng.js src/entropy.js src/generate.js src/i18n.js wordlists/eff_large_wordlist.txt wordlists/README.md LICENSE docs/social.png"
           mkdir _site
           for f in $files; do install -D -m 644 "$f" "_site/$f"; done
           {

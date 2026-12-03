@@ -1,3 +1,5 @@
+<img src="docs/logo.png" width="64" height="64" alt="Logo de exactpass">
+
 # exactpass
 
 [English](README.md)
