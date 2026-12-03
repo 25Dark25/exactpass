@@ -4,12 +4,14 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-03
+
 ### Changed
 
 - Web: the page no longer clears the clipboard 30 seconds after Copy. It cleared it whatever it held by then, so it could erase something copied afterwards. Copy now shows the Clear clipboard button, which clears it when you choose.
 - Web: Hide stays on until you press Show, also for newly generated secrets.
+- Web: the logo appears next to the name, with the same colours in light and dark mode and the same as the favicon, whose dark square is now the same dark grey as the dark mode background (`#1f1f1f`). The link preview image (`docs/social.png`, 1280 × 640, dark, replacing `docs/og.png`) shows the logo, a one-line description and the entropy ruler; it can also be used as the repository's social preview. The README screenshot shows the current page in dark mode, cropped below the entropy ruler.
 - Web: dark mode uses the dark grey of VS Code's default dark theme (`#1f1f1f`) in place of near-black, with the other dark colours taken from the same theme where they keep enough contrast. The logo gets a thin outline there so its square stays visible.
-- Web: the logo appears next to the name, the same in light and dark mode and the same as the favicon, whose dark square is now the same dark grey as the dark mode background (`#1f1f1f`). The link preview image (`docs/social.png`, 1280 × 640, dark, replacing `docs/og.png`) shows the logo, a one-line description and the entropy ruler; it can also be used as the repository's social preview. The README screenshot shows the current page in dark mode, cropped below the entropy ruler.
 
 ## [0.2.0] - 2026-12-03
 
@@ -96,7 +98,8 @@ Initial public release.
 
 Versions 0.1.0 and 0.1.1 were pre-release tests in a repository that has since been replaced. They are not supported.
 
-[Unreleased]: https://github.com/25Dark25/exactpass/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/25Dark25/exactpass/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/25Dark25/exactpass/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/25Dark25/exactpass/compare/v0.1.6...v0.2.0
 [0.1.6]: https://github.com/25Dark25/exactpass/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/25Dark25/exactpass/compare/v0.1.4...v0.1.5
