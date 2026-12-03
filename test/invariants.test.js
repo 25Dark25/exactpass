@@ -103,6 +103,16 @@ test("passphrase warns when the separator makes the string ambiguous; capitaliza
   assert.throws(() => generatePassphrase({ wordlist: ["apple", "Apple"], words: 1, minBits: 1, capitalize: true }), { code: "err.capitalize_merge" });
 });
 
+test("passphrase --capitalize: a first letter outside the BMP is capitalized too", () => {
+  const first = { randomBytes: (n) => new Uint8Array(n) }; // always picks the first word of the list
+  // U+10428 DESERET SMALL LETTER LONG I -> U+10400, U+104D8 OSAGE SMALL LETTER A -> U+104B0
+  for (const [word, upper] of [["\u{10428}oo", "\u{10400}oo"], ["\u{104D8}b", "\u{104B0}b"], ["abc", "Abc"], ["7up", "7up"]]) {
+    assert.equal(generatePassphrase({ wordlist: [word, "zzz"], words: 1, minBits: 1, capitalize: true }, first).value, upper, word);
+  }
+  // a capitalized astral word can now collide with a list entry, which must be rejected like any other merge
+  assert.throws(() => generatePassphrase({ wordlist: ["\u{10428}oo", "\u{10400}oo"], words: 1, minBits: 1, capitalize: true }), { code: "err.capitalize_merge" });
+});
+
 test("EFF list (if present in wordlists/): 7776 unique words, valid dice codes, unambiguous with '-' and ' '", (t) => {
   if (!existsSync(eff)) return t.skip("wordlists/eff_large_wordlist.txt is not present");
   const text = readFileSync(eff, "utf8");

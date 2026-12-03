@@ -253,10 +253,24 @@ test("CLI: language tags are matched on their primary subtag, case-insensitively
 test("passphrase --capitalize: a list whose capitalized forms are not NFC is rejected (look-alike forms would count twice)", () => {
   // "\u0390x".toUpperCase() of the first letter gives U+0399 U+0308 U+0301, which is not NFC; its NFC form equals
   // the capitalized "\u03AA\u0301x", so the two list entries would look the same but count as 2 words.
-  assert.throws(() => generatePassphrase({ wordlist: ["\u0390x", "\u03AA\u0301x"], words: 1, minBits: 1, capitalize: true }), { code: "err.capitalize_nfc", params: { line: 1 } });
-  assert.throws(() => generatePassphrase({ wordlist: ["zzz", "\u0390x"], words: 1, minBits: 1, capitalize: true }), { code: "err.capitalize_nfc", params: { line: 2 } });
+  assert.throws(() => generatePassphrase({ wordlist: ["\u0390x", "\u03AA\u0301x"], words: 1, minBits: 1, capitalize: true }), { code: "err.capitalize_nfc", params: { word: "\u0390x" } });
+  assert.throws(() => generatePassphrase({ wordlist: ["zzz", "\u0390x"], words: 1, minBits: 1, capitalize: true }), { code: "err.capitalize_nfc", params: { word: "\u0390x" } });
   assert.doesNotThrow(() => generatePassphrase({ wordlist: ["\u0390x", "zzz"], words: 1, minBits: 1 })); // without --capitalize nothing changes
   assert.doesNotThrow(() => generatePassphrase({ wordlist: SAMPLE, capitalize: true }));
+});
+
+test("passphrase --capitalize: errors name the word, since positions in the parsed list are not lines of the file", () => {
+  // Blank lines are skipped, so "\u0390x" is the 3rd word of the list but line 5 of the file.
+  const list = parseWordlist("\n\nabc\ndef\n\u0390x\nghi\n");
+  assert.throws(() => generatePassphrase({ wordlist: list, words: 2, minBits: 1, capitalize: true }), { code: "err.capitalize_nfc", params: { word: "\u0390x" } });
+  // No uppercase letter starts with a combining character, so force one to check the defensive error.
+  const upper = String.prototype.toUpperCase;
+  String.prototype.toUpperCase = function () { return this.valueOf() === "q" ? "\u0301Q" : upper.call(this); };
+  try {
+    assert.throws(() => generatePassphrase({ wordlist: ["qa", "zz"], words: 1, minBits: 1, capitalize: true }), { code: "err.capitalize_start", params: { word: "qa" } });
+  } finally {
+    String.prototype.toUpperCase = upper;
+  }
 });
 
 test("word lists, separators and alphabets cannot start with a character that combines with the text before it", () => {
