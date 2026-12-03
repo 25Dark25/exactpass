@@ -1,12 +1,16 @@
 # Changelog
 
-## 0.1.6 - 2026-10-14
+All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+## [0.1.6] - 2026-10-14
 
 - Web page published on GitHub Pages (<https://25dark25.github.io/exactpass/>), the same page as `npm start`. A manual workflow publishes a release tag after running the tests on it, and writes a `release.txt` with the tag, the commit and the SHA-256 of every published file.
 - Web: the page refuses to run inside another site's frame. GitHub Pages cannot send the `frame-ancestors 'none'` header that `serve.js` sends, so any site could otherwise embed the generator (clickjacking).
 - The generator's output and entropy figures are unchanged.
 
-## 0.1.5 - 2026-10-14
+## [0.1.5] - 2026-10-14
 
 Fixes from a second review of 0.1.4. The generator's output and entropy figures are unchanged for every input that 0.1.4 accepted; the changes add rejections and fix the test suite.
 
@@ -16,7 +20,7 @@ Fixes from a second review of 0.1.4. The generator's output and entropy figures 
 - Web: the secret is removed from the page when showing the result fails (for example, with an invalid "guesses per second"); it used to stay in the hidden result area.
 - API: `alphabet` or `symbols` that is not a string or an array is rejected with a project error instead of a `TypeError`; empty custom symbols are reported (`err.group_empty`) instead of silently dropping the symbol group.
 
-## 0.1.4 - 2026-10-14
+## [0.1.4] - 2026-10-14
 
 Fixes from a full audit of 0.1.3. The generator's output and entropy figures are unchanged for every input that 0.1.3 accepted correctly; the changes add rejections and fix messages.
 
@@ -31,7 +35,7 @@ Fixes from a full audit of 0.1.3. The generator's output and entropy figures are
 - Web: text that a number field cannot parse is reported as an error instead of silently meaning "automatic".
 - CI: actions pinned by commit SHA with Dependabot, one run per pull request commit, `persist-credentials: false`, job timeouts, and an `all-tests` job to require as a single check.
 
-## 0.1.3 - 2026-10-12
+## [0.1.3] - 2026-10-12
 
 Fixes from a full audit of 0.1.2. The generator's output and entropy figures are unchanged.
 
@@ -44,7 +48,7 @@ Fixes from a full audit of 0.1.2. The generator's output and entropy figures are
 - Server: invalid ports are rejected with a clear message; port 0 used to start a server that answered 403 to everything. Only regular files are served from `wordlists/`.
 - README (Spanish): the language button is labeled ES, not EN.
 
-## 0.1.2 - 2026-10-01
+## [0.1.2] - 2026-10-01
 
 Initial public release.
 
@@ -58,3 +62,10 @@ Initial public release.
 - Releases are published as a zip with a detached OpenPGP signature and its SHA-256 in the release notes.
 
 Versions 0.1.0 and 0.1.1 were pre-release tests in a repository that has since been replaced. They are not supported.
+
+[Unreleased]: https://github.com/25Dark25/exactpass/compare/v0.1.6...HEAD
+[0.1.6]: https://github.com/25Dark25/exactpass/compare/v0.1.5...v0.1.6
+[0.1.5]: https://github.com/25Dark25/exactpass/compare/v0.1.4...v0.1.5
+[0.1.4]: https://github.com/25Dark25/exactpass/compare/v0.1.3...v0.1.4
+[0.1.3]: https://github.com/25Dark25/exactpass/compare/v0.1.2...v0.1.3
+[0.1.2]: https://github.com/25Dark25/exactpass/releases/tag/v0.1.2
