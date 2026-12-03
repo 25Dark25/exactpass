@@ -139,7 +139,7 @@ Un secreto simétrico solo se ve afectado por el algoritmo de Grover, que reduce
 ## Verificación
 
 - `npm test` cubre la frontera del muestreo por rechazo, la uniformidad estadística (con un control negativo que debe rechazar un muestreador sesgado), el conteo exacto contrastado con fuerza bruta y con un segundo método, la coincidencia entre la entropía indicada y la entropía de Shannon empírica del generador, un fuzz determinista, el CLI, la lista de palabras y la correspondencia entre los mensajes en inglés y en español.
-- La integración continua (`.github/workflows/test.yml`) ejecuta las pruebas en Linux, Windows y macOS con Node 22 y 24, y comprueba que el proyecto no tiene dependencias.
+- La integración continua (`.github/workflows/test.yml`) ejecuta las pruebas en Linux y Windows con Node 22 y 24, y comprueba que el proyecto no tiene dependencias.
 - Probado manualmente en Windows y Linux (CLI y web). La web se ejercitó en Chromium; Firefox y Safari no se han probado.
 - Durante el desarrollo se introdujeron a mano cinco fallos (quitar el muestreo por rechazo, desactivar la comprobación del mínimo, invertir el signo de la inclusión–exclusión, desactivar la comprobación del separador, restaurar el muestreador sesgado) y las pruebas detectaron los cinco. No está automatizado.
 
