@@ -19,6 +19,7 @@ All notable changes to this project are documented in this file. The format is b
 - Web: after a word list failed to load, Generate said to put `eff_large_wordlist.txt` in `wordlists/`, which is not possible on the published page. It now says that no list is loaded.
 - Web: when reading a file picked with the file picker failed, the previous word list stayed in use.
 - Passphrase `--capitalize` (and the web option): words starting with a letter outside the Basic Multilingual Plane, such as Deseret, Osage or Adlam, were left lowercase. Lists whose capitalized words now collide with other entries are rejected, as for any other list.
+- Passphrase `--capitalize`: when a capitalized word is rejected, the error names the word. It used to give its position in the list as a line number, which was wrong for files with blank lines.
 
 ## [0.1.6] - 2026-10-14
 

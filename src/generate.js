@@ -201,10 +201,11 @@ export function generatePassphrase({ words, minBits, separator = "-", capitalize
   const upperFirst = (w) => { const first = String.fromCodePoint(w.codePointAt(0)); return first.toUpperCase() + w.slice(first.length); };
   const forms = wordlist.map((w) => (capitalize ? upperFirst(w) : w));
   // Upper-casing can leave a non-NFC sequence (U+0390 -> U+0399 U+0308 U+0301) that looks like another word of the list.
+  // These errors name the word: this function gets the parsed list, whose positions are not the lines of the file.
   const notNfc = forms.findIndex((f) => f.normalize("NFC") !== f);
-  if (notNfc >= 0) throw new E("err.capitalize_nfc", { line: notNfc + 1 });
+  if (notNfc >= 0) throw new E("err.capitalize_nfc", { word: wordlist[notNfc] });
   const merging = forms.findIndex((f) => combinesWithPrevious(f));
-  if (merging >= 0) throw new E("err.wordlist_start", { line: merging + 1 });
+  if (merging >= 0) throw new E("err.capitalize_start", { word: wordlist[merging] });
   if (new Set(forms).size !== forms.length) throw new E("err.capitalize_merge");
   const perWord = Math.log2(forms.length);
   const n = words ?? Math.ceil(min / perWord - 1e-9);
