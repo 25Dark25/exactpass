@@ -10,6 +10,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Fixed
 
+- Web: after loading another word list, switching the language showed the new list's SHA-256 next to a passphrase generated from the previous list.
+- Web: the default word list, if it finished loading after a list picked with the file picker, replaced the picked list.
+- Web: after a word list failed to load, Generate said to put `eff_large_wordlist.txt` in `wordlists/`, which is not possible on the published page. It now says that no list is loaded.
+- Web: when reading a file picked with the file picker failed, the previous word list stayed in use.
 - Passphrase `--capitalize` (and the web option): words starting with a letter outside the Basic Multilingual Plane, such as Deseret, Osage or Adlam, were left lowercase. Lists whose capitalized words now collide with other entries are rejected, as for any other list.
 
 ## [0.1.6] - 2026-10-14
