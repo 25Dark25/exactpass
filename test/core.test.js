@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { randomBelow } from "../src/rng.js";
-import { countPasswords, log2Big, estimate } from "../src/entropy.js";
+import { countPasswords, log2Big, estimate, fmtDuration } from "../src/entropy.js";
 import { generatePassword, generatePassphrase, generateKey, parseWordlist } from "../src/generate.js";
 
 const fixed = (...vals) => { let i = 0; return { randomBytes: () => { const v = vals[i++]; return new Uint8Array([(v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255, v & 255]); } }; };
@@ -60,6 +60,16 @@ test("key: 32-byte hex", () => {
 
 test("estimate: Grover is about (pi/4)*2^(n/2)", () => {
   assert.ok(Math.abs(estimate(128).groverLog2Iterations - (64 + Math.log2(Math.PI / 4))) < 1e-12);
+});
+
+test("fmtDuration moves to the next unit when rounding reaches it", () => {
+  const at = (sec) => fmtDuration(Math.log2(sec));
+  assert.equal(at(59.94), "59.9 seconds");
+  assert.equal(at(59.96), "1.0 minutes"); // not "60.0 seconds"
+  assert.equal(at(3599), "1.0 hours"); // 59.98 minutes
+  assert.equal(at(86400 * 365.24), "365.2 days");
+  assert.equal(at(86400 * 365.25 * 999999.96), "~1.0e+6 years"); // not "1000000.0 years"
+  assert.equal(at(0.5), "< 1 second");
 });
 
 test("parseWordlist tolerates BOM and CRLF (files saved on Windows)", () => {

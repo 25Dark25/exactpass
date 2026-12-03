@@ -8,6 +8,10 @@ All notable changes to this project are documented in this file. The format is b
 
 - Web: a description and a link preview (title, description and image) for search engines and for sites where the page's link is shared. The preview image is published on GitHub Pages as `docs/og.png`.
 
+### Fixed
+
+- Time estimates: a value that rounds up to the next unit is shown in that unit, for example "1.0 minutes" instead of "60.0 seconds", and "~1.0e+6 years" instead of "1000000.0 years".
+
 ## [0.1.6] - 2026-10-14
 
 - Web page published on GitHub Pages (<https://25dark25.github.io/exactpass/>), the same page as `npm start`. A manual workflow publishes a release tag after running the tests on it, and writes a `release.txt` with the tag, the commit and the SHA-256 of every published file.
