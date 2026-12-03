@@ -8,8 +8,8 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1f2328; --surface: #262b31; --raised: #353b43; --field: #1f2328; --ink: #ececea; --muted: #a2a9b1;
-    --line: #353b43; --control: #768089; --accent: #3fd39a; --bad: #ff7b72; --on-ink: #1f2328;
+    --bg: #1f1f1f; --surface: #2b2b2b; --raised: #3c3c3c; --field: #1f1f1f; --ink: #ececea; --muted: #9d9d9d;
+    --line: #3c3c3c; --control: #6e7681; --accent: #3fd39a; --bad: #ff7b72; --on-ink: #1f1f1f;
   }
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -25,7 +25,7 @@ h1 { display: flex; align-items: center; gap: .6rem; font: 700 1.75rem/1.1 var(-
 .logo { width: 1.9rem; height: 1.9rem; flex: none; border-radius: 22%; }
 @media (prefers-color-scheme: dark) { .logo { outline: 1px solid var(--line); outline-offset: -1px; } }
 /* One logo in both themes, the same as the favicon */
-.logo-bg { fill: #1f2328; } .logo-bar { fill: #ffffff; } .logo-acc { fill: #3fd39a; }
+.logo-bg { fill: #1f1f1f; } .logo-bar { fill: #ffffff; } .logo-acc { fill: #3fd39a; }
 .lang { min-height: 2rem; font: 600 .8125rem/1 var(--mono); letter-spacing: .02em; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0 .75rem; cursor: pointer; }
 .lang:hover { color: var(--ink); border-color: var(--control); }
 .lead { color: var(--muted); margin: .75rem 0 1.75rem; max-width: 34rem; }
