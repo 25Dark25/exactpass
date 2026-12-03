@@ -8,6 +8,10 @@ All notable changes to this project are documented in this file. The format is b
 
 - Web: a description and a link preview (title, description and image) for search engines and for sites where the page's link is shared. The preview image is published on GitHub Pages as `docs/og.png`.
 
+### Removed
+
+- CI: macOS is no longer in the test matrix; the tests run on Linux and Windows with Node 22 and 24. GitHub's macOS runners often went unassigned for 15 minutes and then cancelled, failing the run without testing anything.
+
 ### Fixed
 
 - Web: after loading another word list, switching the language showed the new list's SHA-256 next to a passphrase generated from the previous list.

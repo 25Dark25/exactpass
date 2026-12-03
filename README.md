@@ -139,7 +139,7 @@ A symmetric secret is only affected by Grover's algorithm, which reduces a searc
 ## Verification
 
 - `npm test` covers the rejection-sampling boundary, statistical uniformity (with a negative control that must reject a biased sampler), exact counting checked against brute force and against a second method, agreement between the reported entropy and the empirical Shannon entropy of the generator, a deterministic fuzz test, the CLI, the word list, and parity between the English and Spanish messages.
-- Continuous integration (`.github/workflows/test.yml`) runs the tests on Linux, Windows and macOS with Node 22 and 24, and checks that the project has no dependencies.
+- Continuous integration (`.github/workflows/test.yml`) runs the tests on Linux and Windows with Node 22 and 24, and checks that the project has no dependencies.
 - Tested manually on Windows and Linux (CLI and web). The web page was exercised in Chromium; Firefox and Safari have not been tested.
 - During development five faults were injected by hand (rejection sampling removed, the minimum check disabled, the inclusion–exclusion sign flipped, the separator check disabled, the biased class sampler restored) and the tests caught all five. This was not automated.
 
