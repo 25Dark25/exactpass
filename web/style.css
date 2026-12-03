@@ -4,12 +4,13 @@
   --line: #e4e4e0; --control: #8a8d92; --accent: #0a7a4c; --bad: #b42318; --on-ink: #ffffff;
   --mono: "Cascadia Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
   --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
-  --radius: 10px; --h: 2.5rem;
+  --radius: 10px; --h: 2.5rem; --logo-acc: #3fd39a;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0e0f10; --surface: #17181a; --raised: #26282c; --field: #0e0f10; --ink: #ececea; --muted: #9c9fa5;
     --line: #26282b; --control: #64686e; --accent: #3fd39a; --bad: #ff7b72; --on-ink: #0e0f10;
+    --logo-acc: #0a7a4c;
   }
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -21,7 +22,9 @@ p { margin: 0; }
 
 /* Header */
 .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-h1 { font: 700 1.75rem/1.1 var(--mono); letter-spacing: -.03em; margin: 0; }
+h1 { display: flex; align-items: center; gap: .6rem; font: 700 1.75rem/1.1 var(--mono); letter-spacing: -.03em; margin: 0; }
+.logo { width: 1.9rem; height: 1.9rem; flex: none; }
+.logo-bg { fill: var(--ink); } .logo-bar { fill: var(--bg); } .logo-acc { fill: var(--logo-acc); }
 .lang { min-height: 2rem; font: 600 .8125rem/1 var(--mono); letter-spacing: .02em; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0 .75rem; cursor: pointer; }
 .lang:hover { color: var(--ink); border-color: var(--control); }
 .lead { color: var(--muted); margin: .75rem 0 1.75rem; max-width: 34rem; }

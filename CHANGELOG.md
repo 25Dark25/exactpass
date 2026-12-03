@@ -8,6 +8,7 @@ All notable changes to this project are documented in this file. The format is b
 
 - Web: the page no longer clears the clipboard 30 seconds after Copy. It cleared it whatever it held by then, so it could erase something copied afterwards. Copy now shows the Clear clipboard button, which clears it when you choose.
 - Web: Hide stays on until you press Show, also for newly generated secrets.
+- Web: the logo appears next to the name, inverted in dark mode. The link preview image (`docs/social.png`, 1280 × 640, replacing `docs/og.png`) shows the logo, a one-line description and the entropy ruler; it can also be used as the repository's social preview. The README shows the logo and a screenshot of the current page.
 
 ## [0.2.0] - 2026-12-03
 
