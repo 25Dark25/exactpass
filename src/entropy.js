@@ -33,11 +33,12 @@ export function fmtDuration(log2Sec, lang = "en") {
   if (log2Sec > 100) return t(lang, "est.pow", { x: ((log2Sec - LOG2_YEAR) * Math.log10(2)).toFixed(1) });
   let s = 2 ** log2Sec;
   if (s < 1) return t(lang, "est.lt1s");
+  // Compare the value as it will be shown: 59.96 seconds must read "1.0 minutes", not "60.0 seconds".
   for (const [unit, div] of [["est.s", 60], ["est.m", 60], ["est.h", 24], ["est.d", 365.25]]) {
-    if (s < div) return `${s.toFixed(1)} ${t(lang, unit)}`;
+    if (Number(s.toFixed(1)) < div) return `${s.toFixed(1)} ${t(lang, unit)}`;
     s /= div;
   }
-  return s >= 1e6 ? t(lang, "est.sci", { x: s.toExponential(1) }) : `${s.toFixed(1)} ${t(lang, "est.y")}`;
+  return Number(s.toFixed(1)) >= 1e6 ? t(lang, "est.sci", { x: s.toExponential(1) }) : `${s.toFixed(1)} ${t(lang, "est.y")}`;
 }
 
 export function referenceLevel(bits, lang = "en") {
